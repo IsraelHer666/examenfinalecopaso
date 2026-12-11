@@ -1,0 +1,204 @@
+:root {
+  /* 60% Fondo neutro / claro */
+  --color-bg: #F7F9F7;
+  --color-surface: #FFFFFF;
+  --color-border: #D5E0D8;
+
+  /* 30% Paleta análoga natural (verde oliva + azul claro) */
+  --color-primary: #3D5229;
+  --color-primary-soft: #E5ECE0;
+  --color-secondary: #D4E6E8;
+  --color-text: #1C261B;
+  --color-text-muted: #4A5948;
+
+  /* 10% Acento cálido CTA */
+  --color-cta: #B84A27;
+  --color-cta-hover: #96391B;
+  --color-cta-text: #FFFFFF;
+
+  /* Semántica de inventario accesible (WCAG >= 4.5:1) */
+  --color-success: #1B5E32;
+  --color-success-bg: #E3F3E8;
+  --color-warning: #7D4900;
+  --color-warning-bg: #FEF0D6;
+  --color-danger: #9B2226;
+  --color-danger-bg: #FDE4E4;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+/* Header */
+header {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+nav a {
+  margin-left: 1.5rem;
+  text-decoration: none;
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+nav a:hover { color: var(--color-primary); }
+
+main {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+}
+
+/* Hero Banner */
+.hero {
+  background: linear-gradient(135deg, var(--color-secondary), var(--color-primary-soft));
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 2.5rem;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 2rem;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.hero h1 { font-size: 2.1rem; margin-bottom: 0.75rem; }
+.hero p { color: var(--color-text-muted); margin-bottom: 1.25rem; }
+.hero img { width: 100%; height: 220px; object-fit: cover; border-radius: 10px; }
+
+/* Categorías */
+.categorias {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+  flex-wrap: wrap;
+}
+
+.cat-link {
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.cat-link.activa, .cat-link:hover {
+  background: var(--color-primary);
+  color: #FFFFFF;
+  border-color: var(--color-primary);
+}
+
+/* Cuadrícula de productos */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  background: var(--color-primary-soft);
+}
+
+.card-body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  flex: 1;
+}
+
+.categoria-tag {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+/* Badges de inventario accesibles (RF-02 y RF-04) */
+.badge {
+  display: inline-block;
+  width: fit-content;
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.disponible { background: var(--color-success-bg); color: var(--color-success); border: 1px solid var(--color-success); }
+.pocas      { background: var(--color-warning-bg); color: var(--color-warning); border: 1px solid var(--color-warning); }
+.agotado    { background: var(--color-danger-bg);  color: var(--color-danger);  border: 1px solid var(--color-danger); }
+
+.precio {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-top: auto;
+}
+
+/* Botón CTA principal (RF-03 y RNF-02 10%) */
+.btn-cta {
+  display: inline-block;
+  text-align: center;
+  background: var(--color-cta);
+  color: var(--color-cta-text);
+  border: none;
+  border-radius: 8px;
+  padding: 0.8rem 1.2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  width: 100%;
+}
+
+.btn-cta:hover { background: var(--color-cta-hover); }
+
+.btn-disabled {
+  background: #CBD2CB;
+  color: #3F473F;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+footer {
+  background: var(--color-primary);
+  color: #FFFFFF;
+  text-align: center;
+  padding: 1.25rem;
+  margin-top: 3rem;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .hero { grid-template-columns: 1fr; }
+}

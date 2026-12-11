@@ -1,0 +1,18 @@
+@startuml
+hide circle
+skinparam linetype ortho
+entity categorias {
+  * id_categoria : INT <<PK>>
+  --
+  nombre : VARCHAR(50)
+}
+entity productos {
+  * id_producto : INT <<PK>>
+  --
+  * id_categoria : INT <<FK>>
+  nombre : VARCHAR(100)
+  precio : DECIMAL(10,2)
+  stock : INT
+}
+categorias ||--o{ productos
+@enduml
